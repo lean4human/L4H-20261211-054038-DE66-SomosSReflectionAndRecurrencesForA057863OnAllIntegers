@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054038-DE66-SomosSReflectionAndRecurrencesForA057863OnAllIntegers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $b_n=\\prod_{k=1}^n(2k-1)!!$ for $n\\ge0$, and for $m\\ge0$ put $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$. Then for every $n\\in\\mathbb Z$: $b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$; $b_{n+1}b_{n-1}=(2n+1)b_n^2$; $b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$. (Boundary values: $b_{-2}=-1$, $b_{-1}=b_0=b_1=1$.)",
+          "title": "Somos's reflection and recurrences for A057863 on all integers",
+          "value": "Somos stated these identities in the OEIS entry A057863 (18 January 2023); the question is whether they hold for all integer indices under the signed extension.\n\nSince each term divided by the preceding term is the double factorial of the odd number one more than twice the preceding index, the second identity is a ratio computation for nonnegative indices, and the third follows from it. The signed extension to negative indices is then checked using the floor identity stating that the floor of minus half of an integer equals minus the floor of half of one more than that integer, to handle all sign cases."
+        },
+        "zh": {
+          "statement": "设 $b_n=\\prod_{k=1}^n(2k-1)!!$（$n\\ge0$），并对 $m\\ge0$ 令 $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$。则对每个 $n\\in\\mathbb Z$：$b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$；$b_{n+1}b_{n-1}=(2n+1)b_n^2$；$b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$。（边界值：$b_{-2}=-1$，$b_{-1}=b_0=b_1=1$。）",
+          "title": "A057863 的 Somos 反射与递推在全体整数指标上成立",
+          "value": "Somos 在 OEIS 条目 A057863 中陈述了这些恒等式（2023 年 1 月 18 日）；问题是在带符号的延拓下它们是否对所有整数指标成立。\n\n由于每一项除以前一项等于前一项指标的二倍加一的双阶乘，第二个恒等式在指标非负时是比值计算，第三个由此推出。随后利用取整恒等式“一个整数的一半的相反数的下取整，等于该整数加一后的一半的下取整的相反数”，对所有符号情形验证负指标的带符号延拓。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 165–171, 148–149",
+        "path": "README.md",
+        "prior_credit": "Identities stated by Michael Somos in A057863; proved for all integer indices by Haobo Ma and Wenlin Zhang.",
+        "revision": "37da4f7bf62ee24fa12d1a1fc21eb855fd1fce9b",
+        "sha256": "e702fcf41e5ed08a0293f2f07f61bbc6185501b1bd3cacd9a551286b893ba5d4"
+      },
+      "state": "preparing",
+      "target_digest": "b80768bfddad764f457a5c07f4031cc7113d6122b70d892bb34e4a726c171883"
+    }
+  }
 }
