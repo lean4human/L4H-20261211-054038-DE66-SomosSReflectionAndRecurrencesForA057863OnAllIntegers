@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b_n=\\prod_{k=1}^n(2k-1)!!$ for $n\\ge0$, and for $m\\ge0$ put $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$. Then for every $n\\in\\mathbb Z$: $b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$; $b_{n+1}b_{n-1}=(2n+1)b_n^2$; $b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$. (Boundary values: $b_{-2}=-1$, $b_{-1}=b_0=b_1=1$.)",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- A057863: b_n = \\prod_{k=1}^n (2k-1)!!  (defining product in the source)\ndef bSeq (n : ℕ) : ℤ := ∏ k ∈ Finset.Icc 1 n, ((Nat.doubleFactorial (2 * k - 1) : ℕ) : ℤ)\n\n-- Signed extension to ℤ (source): for m ≥ 0, b_{-m-1} = (-1)^{⌊(m+1)/2⌋} b_m.\n-- Integer division `/ 2` on ℤ is floor division for the positive divisor 2.\ndef bExt (n : ℤ) : ℤ :=\n  if 0 ≤ n then bSeq n.toNat\n  else (((-1 : ℤˣ) ^ (((-n - 1) + 1) / 2) : ℤˣ) : ℤ) * bSeq (-n - 1).toNat\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℤ,\n    bExt n = (((-1 : ℤˣ) ^ ((n + 1) / 2) : ℤˣ) : ℤ) * bExt (-n - 1) ∧\n    bExt (n + 1) * bExt (n - 1) = (2 * n + 1) * bExt n ^ 2 ∧\n    bExt n * bExt (n + 2) ^ 3 + bExt (n + 1) ^ 3 * bExt (n + 3)\n      = (4 * n + 8) * bExt (n + 1) ^ 2 * bExt (n + 2) ^ 2\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-37da4f7bf62ee24fa12d1a1fc21eb855fd1fce9b",
+  "reading": {
+    "en": {
+      "contribution": "Since each term divided by the preceding term is the double factorial of the odd number one more than twice the preceding index, the second identity is a ratio computation for nonnegative indices, and the third follows from it. The signed extension to negative indices is then checked using the floor identity stating that the floor of minus half of an integer equals minus the floor of half of one more than that integer, to handle all sign cases.",
+      "credit": "Identities stated by Michael Somos in A057863; proved for all integer indices by Haobo Ma and Wenlin Zhang.",
+      "motivation": "Somos stated these identities in the OEIS entry A057863 (18 January 2023); the question is whether they hold for all integer indices under the signed extension.",
+      "statement": "Let $b_n=\\prod_{k=1}^n(2k-1)!!$ for $n\\ge0$, and for $m\\ge0$ put $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$. Then for every $n\\in\\mathbb Z$: $b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$; $b_{n+1}b_{n-1}=(2n+1)b_n^2$; $b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$. (Boundary values: $b_{-2}=-1$, $b_{-1}=b_0=b_1=1$.)",
+      "title": "Somos's reflection and recurrences for A057863 on all integers"
+    },
+    "zh": {
+      "contribution": "由于每一项除以前一项等于前一项指标的二倍加一的双阶乘，第二个恒等式在指标非负时是比值计算，第三个由此推出。随后利用取整恒等式“一个整数的一半的相反数的下取整，等于该整数加一后的一半的下取整的相反数”，对所有符号情形验证负指标的带符号延拓。",
+      "credit": "恒等式由 Michael Somos 在 A057863 中给出；对全体整数指标的证明由 Haobo Ma 与 Wenlin Zhang 完成。",
+      "motivation": "Somos 在 OEIS 条目 A057863 中陈述了这些恒等式（2023 年 1 月 18 日）；问题是在带符号的延拓下它们是否对所有整数指标成立。",
+      "statement": "设 $b_n=\\prod_{k=1}^n(2k-1)!!$（$n\\ge0$），并对 $m\\ge0$ 令 $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$。则对每个 $n\\in\\mathbb Z$：$b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$；$b_{n+1}b_{n-1}=(2n+1)b_n^2$；$b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$。（边界值：$b_{-2}=-1$，$b_{-1}=b_0=b_1=1$。）",
+      "title": "A057863 的 Somos 反射与递推在全体整数指标上成立"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054038-DE66-SomosSReflectionAndRecurrencesForA057863OnAllIntegers",
+  "review_scope": {
+    "boundary_cases": "Boundary indices $n=-1,0$ use $b_{-2}=-1$, $b_{-1}=b_0=b_1=1$ (source).",
+    "correspondence": {
+      "conclusion": "$b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$; $b_{n+1}b_{n-1}=(2n+1)b_n^2$; $b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$.",
+      "correspondence": "bSeq is the defining product ∏_{k=1}^n (2k−1)!! (no ℕ truncation as k≥1), and bExt for n<0 sets m=−n−1 with sign (−1)^{(m+1)/2}, where Lean's Int `/` is Euclidean, hence floor for divisor 2, and the power is taken in ℤˣ so negative exponents in the reflection (e.g. ⌊(n+1)/2⌋=−1 at n=−2) are meaningful. All three identities are quantified over every n∈ℤ exactly as in Corollary cor:integer; spot checks (n=−1: b_0b_{−2}=−1=(−1)b_{−1}^2; quartic 1+3=4) agree.",
+      "definitions": "$b_n=\\prod_{k=1}^n(2k-1)!!$ for $n\\ge0$ (A057863); for $m\\ge0$, $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$.",
+      "hypotheses": "None.",
+      "reviewer": "site-review-rs8enh4M2X5xNozwRygrBQO08jQEuRqGJoNuqWEA0Gg",
+      "scope": "Original curated target direct-1293ecb4b56e084f03f06b6a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $b_n=\\prod_{k=1}^n(2k-1)!!$ for $n\\ge0$, and for $m\\ge0$ put $b_{-m-1}=(-1)^{\\lfloor(m+1)/2\\rfloor}b_m$. Then for every $n\\in\\mathbb Z$: $b_n=(-1)^{\\lfloor(n+1)/2\\rfloor}b_{-n-1}$; $b_{n+1}b_{n-1}=(2n+1)b_n^2$; $b_nb_{n+2}^3+b_{n+1}^3b_{n+3}=(4n+8)b_{n+1}^2b_{n+2}^2$. (Boundary values: $b_{-2}=-1$, $b_{-1}=b_0=b_1=1$.)"
+    },
+    "dependencies": "$b_{n+1}/b_n=(2n+1)!!$; floor identity $\\lfloor -m/2\\rfloor=-\\lfloor(m+1)/2\\rfloor$.",
+    "domains": "$n\\in\\mathbb Z$; values in $\\mathbb Z$.",
+    "nonvacuity": "No hypotheses; all integers.",
+    "preparer": "site-publication-37da4f7bf62ee24fa12d1a1fc21eb855fd1fce9b",
+    "reviewer": "site-review-rs8enh4M2X5xNozwRygrBQO08jQEuRqGJoNuqWEA0Gg",
+    "source_sha256": "e702fcf41e5ed08a0293f2f07f61bbc6185501b1bd3cacd9a551286b893ba5d4",
+    "target_digest": "b80768bfddad764f457a5c07f4031cc7113d6122b70d892bb34e4a726c171883"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 165–171, 148–149",
+    "path": "README.md",
+    "prior_credit": "Identities stated by Michael Somos in A057863; proved for all integer indices by Haobo Ma and Wenlin Zhang.",
+    "revision": "37da4f7bf62ee24fa12d1a1fc21eb855fd1fce9b",
+    "sha256": "e702fcf41e5ed08a0293f2f07f61bbc6185501b1bd3cacd9a551286b893ba5d4"
+  },
+  "source_digest": "e702fcf41e5ed08a0293f2f07f61bbc6185501b1bd3cacd9a551286b893ba5d4",
+  "sources": {
+    "README.md": {
+      "sha256": "e702fcf41e5ed08a0293f2f07f61bbc6185501b1bd3cacd9a551286b893ba5d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- A057863: b_n = \\prod_{k=1}^n (2k-1)!!  (defining product in the source)\ndef bSeq (n : ℕ) : ℤ := ∏ k ∈ Finset.Icc 1 n, ((Nat.doubleFactorial (2 * k - 1) : ℕ) : ℤ)\n\n-- Signed extension to ℤ (source): for m ≥ 0, b_{-m-1} = (-1)^{⌊(m+1)/2⌋} b_m.\n-- Integer division `/ 2` on ℤ is floor division for the positive divisor 2.\ndef bExt (n : ℤ) : ℤ :=\n  if 0 ≤ n then bSeq n.toNat\n  else (((-1 : ℤˣ) ^ (((-n - 1) + 1) / 2) : ℤˣ) : ℤ) * bSeq (-n - 1).toNat\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℤ,\n    bExt n = (((-1 : ℤˣ) ^ ((n + 1) / 2) : ℤˣ) : ℤ) * bExt (-n - 1) ∧\n    bExt (n + 1) * bExt (n - 1) = (2 * n + 1) * bExt n ^ 2 ∧\n    bExt n * bExt (n + 2) ^ 3 + bExt (n + 1) ^ 3 * bExt (n + 3)\n      = (4 * n + 8) * bExt (n + 1) ^ 2 * bExt (n + 2) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "b80768bfddad764f457a5c07f4031cc7113d6122b70d892bb34e4a726c171883"
+  },
+  "target_id": "proposition"
+}
